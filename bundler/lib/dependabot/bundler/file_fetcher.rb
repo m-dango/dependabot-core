@@ -50,6 +50,7 @@ module Dependabot
         fetched_files += gemspecs
         fetched_files << T.must(ruby_version_file) if ruby_version_file
         fetched_files << T.must(tool_versions_file) if tool_versions_file
+        fetched_files << T.must(mise_toml_file) if mise_toml_file
         fetched_files += path_gemspecs
         fetched_files += find_included_files(fetched_files)
 
@@ -136,6 +137,13 @@ module Dependabot
         return unless gemfile
 
         @tool_versions_file ||= T.let(fetch_support_file(".tool-versions"), T.nilable(Dependabot::DependencyFile))
+      end
+
+      sig { returns(T.nilable(DependencyFile)) }
+      def mise_toml_file
+        return unless gemfile
+
+        @mise_toml_file ||= T.let(fetch_support_file("mise.toml"), T.nilable(Dependabot::DependencyFile))
       end
 
       sig { returns(T::Array[DependencyFile]) }
